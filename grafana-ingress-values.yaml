@@ -1,0 +1,13 @@
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    annotations: {}
+    hosts:
+      - grafana.local.com
+    path: /
+    tls: []
+
+# helm upgrade monitoring prometheus-community/kube-prometheus-stack \
+#   -n monitoring \
+#   -f grafana-ingress-values.yaml
