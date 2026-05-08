@@ -369,3 +369,10 @@ This setup teaches real-world skills used in production:
 These are exactly the kinds of systems used in platform engineering teams.
 
 ---
+
+### upgrade the kube-prometheus-stack
+```
+helm upgrade monitoring prometheus-community/kube-prometheus-stack \
+   -n monitoring \
+   -f grafana-ingress-values.yaml
+```

@@ -1395,12 +1395,12 @@ grafana:
   ingress:
     ## If true, Grafana Ingress will be created
     ##
-    enabled: false
+    enabled: true
 
     ## IngressClassName for Grafana Ingress.
     ## Should be provided if Ingress is enable.
     ##
-    # ingressClassName: nginx
+    ingressClassName: nginx
 
     ## Annotations for Grafana Ingress
     ##
@@ -1417,7 +1417,8 @@ grafana:
     ##
     # hosts:
     #   - grafana.domain.com
-    hosts: []
+    hosts:
+      - grafana.local.com
 
     ## Path for grafana ingress
     path: /
@@ -1469,8 +1470,12 @@ grafana:
         allowUiUpdates: false
     datasources:
       enabled: true
-      defaultDatasourceEnabled: true
-      isDefaultDatasource: true
+      
+      # ------------------------------------------------------------------------------------------------------------------------------------------------------
+      # avoid conflicts with between loki & prometheus datasources when both are enabled by default
+      defaultDatasourceEnabled: false
+      isDefaultDatasource: false
+      # ------------------------------------------------------------------------------------------------------------------------------------------------------
 
       name: Prometheus
       uid: prometheus
@@ -5632,7 +5637,3 @@ extraManifests: null
   #   data:
   #     plaintext: Zm9vYmFy
   #     templated: '{{ print "foobar" | upper | b64enc }}'
-
-# helm upgrade monitoring prometheus-community/kube-prometheus-stack \
-#   -n monitoring \
-#   -f grafana-ingress-values.yaml
