@@ -1470,10 +1470,10 @@ grafana:
         allowUiUpdates: false
     datasources:
       enabled: true
-      
+
       # ------------------------------------------------------------------------------------------------------------------------------------------------------
+      defaultDatasourceEnabled: true
       # avoid conflicts with between loki & prometheus datasources when both are enabled by default
-      defaultDatasourceEnabled: false
       isDefaultDatasource: false
       # ------------------------------------------------------------------------------------------------------------------------------------------------------
 
